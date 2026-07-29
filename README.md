@@ -4,6 +4,8 @@ Live spelling and grammar checking for your [pi](https://github.com/badlogic/pi-
 
 Your prompt gets linted as you type. Issues show up in a widget under the editor, and one keypress fixes them.
 
+![harper-lint fixing a prompt](docs/demo.png)
+
 ```
 ────────────────────────────────────────────────────────
 i dont think its a apple
