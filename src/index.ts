@@ -18,6 +18,9 @@
  *     "enabled": true,
  *     "linters": { "SentenceCapitalization": false }
  *   }
+ *
+ * `LongSentences` is off by default: prompts often carry code blocks and info
+ * dumps, where sentence length is noise.
  */
 
 import { CONFIG_DIR_NAME, CustomEditor, type ExtensionAPI, type ExtensionContext } from "@earendil-works/pi-coding-agent";
@@ -47,7 +50,9 @@ const DEFAULTS: Settings = {
 	maxWidgetLines: 3,
 	minLength: 4,
 	enabled: true,
-	linters: {},
+	// Prompts are not prose-only: code blocks and info dumps trip LongSentences
+	// constantly, and sentence length says nothing about a prompt's quality.
+	linters: { LongSentences: false },
 };
 
 const WIDGET_KEY = "harper-lint";

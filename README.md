@@ -82,10 +82,12 @@ Optional. `~/.pi/agent/harper-lint.json`, or `<project>/.pi/harper-lint.json` fo
 | `maxWidgetLines` | `3` | Issues shown before collapsing to "+N more" |
 | `minLength` | `4` | Skip prompts shorter than this |
 | `enabled` | `true` | Start with checking on |
-| `linters` | `{}` | Per-rule toggles, e.g. `{"SentenceCapitalization": false}` |
+| `linters` | `{"LongSentences": false}` | Per-rule toggles, e.g. `{"SentenceCapitalization": false}` |
 | `userDictPath` | — | Custom dictionary file |
 
 Prompts starting with `/` or `!` are skipped — those are commands, not prose.
+
+Harper's `LongSentences` rule is off by default. Prompts routinely contain code blocks and info dumps, where sentence length means nothing. Re-enable it with `{"linters": {"LongSentences": true}}`.
 
 ## How it works
 
